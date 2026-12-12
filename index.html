@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=d6e68e2d-e728-484c-a23d-95c841945979
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GrowX Official</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #f0f4f8;
+      background-image:
+        radial-gradient(ellipse at top right, rgba(42, 171, 238, 0.12) 0%, transparent 60%),
+        radial-gradient(ellipse at bottom left, rgba(42, 171, 238, 0.07) 0%, transparent 60%);
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(42, 171, 238, 0.12), 0 4px 20px rgba(0,0,0,0.08);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      padding: 40px 36px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .logo-wrapper {
+      position: relative;
+      width: 90px;
+      height: 90px;
+      margin-bottom: 24px;
+    }
+
+    .logo-ping {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: rgba(42, 171, 238, 0.25);
+      animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes ping {
+      0%   { transform: scale(1);   opacity: 0.75; }
+      75%  { transform: scale(1.6); opacity: 0; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+
+    .logo-circle {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid rgba(42, 171, 238, 0.25);
+      box-shadow: 0 4px 16px rgba(42, 171, 238, 0.2);
+    }
+
+    .logo-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      color: #1a202c;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+
+    .subheading {
+      font-size: 15px;
+      font-weight: 500;
+      color: #64748b;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .description {
+      font-size: 13px;
+      color: #94a3b8;
+      line-height: 1.6;
+      margin-bottom: 28px;
+      max-width: 90%;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      background: #2aabee;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      padding: 18px 24px;
+      border-radius: 16px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(42, 171, 238, 0.4);
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      animation: pulse-glow 2s ease-in-out infinite;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.15) 50%, transparent 100%);
+      transform: translateX(-100%);
+      transition: transform 0.8s ease;
+    }
+
+    .btn:hover::after {
+      transform: translateX(100%);
+    }
+
+    .btn:hover {
+      background: #1a9fde;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 28px rgba(42, 171, 238, 0.45);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    @keyframes pulse-glow {
+      0%   { box-shadow: 0 6px 20px rgba(42, 171, 238, 0.4); }
+      50%  { box-shadow: 0 6px 28px rgba(42, 171, 238, 0.65), 0 0 0 6px rgba(42, 171, 238, 0.08); }
+      100% { box-shadow: 0 6px 20px rgba(42, 171, 238, 0.4); }
+    }
+
+    .countdown {
+      margin-top: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #64748b;
+      background: rgba(100, 116, 139, 0.08);
+      border: 1px solid rgba(100, 116, 139, 0.15);
+      padding: 8px 18px;
+      border-radius: 999px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2aabee;
+      animation: blink 1s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.3; }
+    }
+
+    footer {
+      margin-top: 32px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: rgba(100, 116, 139, 0.6);
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 32px 24px;
+        border-radius: 20px;
+      }
+      h1 {
+        font-size: 22px;
+      }
+    }
+  </style>
+  
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1121957990658250');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1121957990658250&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+</head>
+<body>
+
+  <div class="card">
+
+    <div class="logo-wrapper">
+      <div class="logo-ping"></div>
+      <div class="logo-circle">
+        <img src="logo.jpg" alt="GrowX Logo" />
+      </div>
+    </div>
+
+    <h1>GrowX Official</h1>
+
+    <p class="subheading">
+      Stock market learning channel for beginners and traders 📈
+    </p>
+
+    <p class="description">
+      Discover easy lessons, market insights, and practical strategies to learn stock investing step by step.
+    </p>
+
+    <div class="button">
+      <a href="https://t.me/+sukrKKi599MyNzJl" class=" btn btn--stripe">
+        JOIN THE CHANNEL NOW <i class="fa-brands fa-telegram " aria-hidden="true"></i>
+      </a>
+    </div>
+
+    <p class="description" style="margin: 18px 0 0; font-size: 12px; color: #718096;">
+      Disclaimer: Educational content only. Not financial advice. Always do your own research before making investment decisions. 📚
+    </p>
+
+  </div>
+
+  <footer>&copy; 2026 GrowX Official. All Rights Reserved.</footer>
+
+</body>
+</html>
